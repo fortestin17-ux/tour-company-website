@@ -1,0 +1,851 @@
+{
+ "generated": "scripts/build-catalog.js – do not edit by hand",
+ "langs": [
+  "en",
+  "ko",
+  "vi",
+  "ja",
+  "zh",
+  "yue",
+  "th",
+  "id",
+  "ms",
+  "pt",
+  "es",
+  "fr",
+  "de",
+  "ar"
+ ],
+ "payments": [
+  "Credit Card",
+  "PayPal",
+  "Apple Pay",
+  "Google Pay",
+  "Alipay",
+  "WeChat Pay"
+ ],
+ "paymentMethodsEnabled": [
+  "Credit Card",
+  "Apple Pay",
+  "Google Pay",
+  "Alipay",
+  "WeChat Pay"
+ ],
+ "tourHours": [
+  4,
+  6,
+  8,
+  10
+ ],
+ "points": {
+  "rate": 0.02,
+  "displayMultiplier": 1000
+ },
+ "company": {
+  "name": "Sample Tours",
+  "email": "admin@example.com",
+  "staffEmail": "staff@example.com"
+ },
+ "chatUrl": "https://wa.me/61400000000",
+ "vehicles": {
+  "sedan": {
+   "name": "Sedan or SUV",
+   "price": 30,
+   "pax": 3,
+   "bags": 2
+  },
+  "minivan": {
+   "name": "Minivan – 5",
+   "price": 45,
+   "pax": 5,
+   "bags": 5
+  },
+  "minibus10": {
+   "name": "Minibus – 10",
+   "price": 80,
+   "pax": 10,
+   "bags": 10
+  },
+  "minibus16": {
+   "name": "Minibus – 16",
+   "price": 110,
+   "pax": 16,
+   "bags": 16
+  }
+ },
+ "countries": {
+  "japan": {
+   "name": "Japan",
+   "cur": "JPY",
+   "onsite": 3000,
+   "cities": [
+    "Tokyo",
+    "Nagoya",
+    "Fukuoka",
+    "Hiroshima",
+    "Osaka",
+    "Okinawa",
+    "Shizuoka",
+    "Sapporo"
+   ]
+  },
+  "korea": {
+   "name": "Korea",
+   "cur": "KRW",
+   "onsite": 30000,
+   "cities": [
+    "Seoul",
+    "Busan",
+    "Daegu",
+    "Jeju"
+   ]
+  },
+  "china": {
+   "name": "China",
+   "cur": "CNY",
+   "onsite": 150,
+   "cities": [
+    "Beijing",
+    "Shanghai",
+    "Chengdu",
+    "Qingdao",
+    "Chongqing",
+    "Kunming",
+    "Xiamen",
+    "Shenzhen",
+    "Hangzhou",
+    "Guangzhou"
+   ]
+  },
+  "taiwan": {
+   "name": "Taiwan",
+   "cur": "TWD",
+   "onsite": 600,
+   "cities": [
+    "Taipei",
+    "Taichung",
+    "Kaohsiung"
+   ]
+  },
+  "thailand": {
+   "name": "Thailand",
+   "cur": "THB",
+   "onsite": 700,
+   "cities": [
+    "Bangkok",
+    "Chiang Mai",
+    "Phuket"
+   ]
+  },
+  "malaysia": {
+   "name": "Malaysia",
+   "cur": "MYR",
+   "onsite": 80,
+   "cities": [
+    "Kuala Lumpur"
+   ]
+  },
+  "indonesia": {
+   "name": "Indonesia",
+   "cur": "IDR",
+   "onsite": 200000,
+   "cities": [
+    "Jakarta",
+    "Bali"
+   ]
+  },
+  "philippines": {
+   "name": "Philippines",
+   "cur": "PHP",
+   "onsite": 1000,
+   "cities": [
+    "Manila",
+    "Cebu"
+   ]
+  },
+  "australia": {
+   "name": "Australia",
+   "cur": "AUD",
+   "onsite": 30,
+   "cities": [
+    "Sydney",
+    "Melbourne",
+    "Gold Coast",
+    "Perth",
+    "Brisbane"
+   ]
+  },
+  "new-zealand": {
+   "name": "New Zealand",
+   "cur": "NZD",
+   "onsite": 30,
+   "cities": [
+    "Auckland",
+    "Christchurch"
+   ]
+  },
+  "usa": {
+   "name": "USA",
+   "cur": "USD",
+   "onsite": 20,
+   "cities": [
+    "San Francisco",
+    "Los Angeles",
+    "New York",
+    "Seattle"
+   ]
+  },
+  "canada": {
+   "name": "Canada",
+   "cur": "CAD",
+   "onsite": 25,
+   "cities": [
+    "Vancouver",
+    "Toronto"
+   ]
+  },
+  "france": {
+   "name": "France",
+   "cur": "EUR",
+   "onsite": 20,
+   "cities": [
+    "Paris"
+   ]
+  },
+  "germany": {
+   "name": "Germany",
+   "cur": "EUR",
+   "onsite": 20,
+   "cities": [
+    "Frankfurt",
+    "Munich"
+   ]
+  },
+  "uk": {
+   "name": "United Kingdom",
+   "cur": "GBP",
+   "onsite": 20,
+   "cities": [
+    "London"
+   ]
+  },
+  "italy": {
+   "name": "Italy",
+   "cur": "EUR",
+   "onsite": 20,
+   "cities": [
+    "Milan",
+    "Rome"
+   ]
+  },
+  "switzerland": {
+   "name": "Switzerland",
+   "cur": "CHF",
+   "onsite": 20,
+   "cities": [
+    "Zurich"
+   ]
+  },
+  "uae": {
+   "name": "UAE",
+   "cur": "AED",
+   "onsite": 80,
+   "cities": [
+    "Dubai",
+    "Abu Dhabi"
+   ]
+  },
+  "qatar": {
+   "name": "Qatar",
+   "cur": "QAR",
+   "onsite": 80,
+   "cities": [
+    "Doha"
+   ]
+  },
+  "turkey": {
+   "name": "Turkey",
+   "cur": "TRY",
+   "onsite": 600,
+   "cities": [
+    "Istanbul"
+   ]
+  },
+  "saudi-arabia": {
+   "name": "Saudi Arabia",
+   "cur": "SAR",
+   "onsite": 80,
+   "cities": [
+    "Riyadh"
+   ]
+  }
+ },
+ "airports": {
+  "NRT": {
+   "name": "Narita",
+   "city": "Tokyo",
+   "country": "japan"
+  },
+  "HND": {
+   "name": "Haneda",
+   "city": "Tokyo",
+   "country": "japan"
+  },
+  "NGO": {
+   "name": "Chubu",
+   "city": "Nagoya",
+   "country": "japan"
+  },
+  "FUK": {
+   "name": "Fukuoka",
+   "city": "Fukuoka",
+   "country": "japan"
+  },
+  "HIJ": {
+   "name": "Hiroshima",
+   "city": "Hiroshima",
+   "country": "japan"
+  },
+  "KIX": {
+   "name": "Kansai",
+   "city": "Osaka",
+   "country": "japan"
+  },
+  "OKA": {
+   "name": "Naha",
+   "city": "Okinawa",
+   "country": "japan"
+  },
+  "FSZ": {
+   "name": "Shizuoka",
+   "city": "Shizuoka",
+   "country": "japan"
+  },
+  "CTS": {
+   "name": "Chitose",
+   "city": "Sapporo",
+   "country": "japan"
+  },
+  "ICN": {
+   "name": "Incheon",
+   "city": "Seoul",
+   "country": "korea"
+  },
+  "GMP": {
+   "name": "Gimpo",
+   "city": "Seoul",
+   "country": "korea"
+  },
+  "PUS": {
+   "name": "Gimhae",
+   "city": "Busan",
+   "country": "korea"
+  },
+  "TAE": {
+   "name": "Daegu",
+   "city": "Daegu",
+   "country": "korea"
+  },
+  "CJU": {
+   "name": "Jeju",
+   "city": "Jeju",
+   "country": "korea"
+  },
+  "PEK": {
+   "name": "Beijing Capital",
+   "city": "Beijing",
+   "country": "china"
+  },
+  "PKX": {
+   "name": "Daxing",
+   "city": "Beijing",
+   "country": "china"
+  },
+  "SHA": {
+   "name": "Hongqiao",
+   "city": "Shanghai",
+   "country": "china"
+  },
+  "PVG": {
+   "name": "Pudong",
+   "city": "Shanghai",
+   "country": "china"
+  },
+  "TFU": {
+   "name": "Tianfu",
+   "city": "Chengdu",
+   "country": "china"
+  },
+  "CTU": {
+   "name": "Shuangliu",
+   "city": "Chengdu",
+   "country": "china"
+  },
+  "TAO": {
+   "name": "Qingdao",
+   "city": "Qingdao",
+   "country": "china"
+  },
+  "CKG": {
+   "name": "Chongqing",
+   "city": "Chongqing",
+   "country": "china"
+  },
+  "KMG": {
+   "name": "Kunming",
+   "city": "Kunming",
+   "country": "china"
+  },
+  "XMN": {
+   "name": "Xiamen",
+   "city": "Xiamen",
+   "country": "china"
+  },
+  "SZX": {
+   "name": "Shenzhen",
+   "city": "Shenzhen",
+   "country": "china"
+  },
+  "HGH": {
+   "name": "Hangzhou",
+   "city": "Hangzhou",
+   "country": "china"
+  },
+  "CAN": {
+   "name": "Guangzhou",
+   "city": "Guangzhou",
+   "country": "china"
+  },
+  "TPE": {
+   "name": "Taoyuan",
+   "city": "Taipei",
+   "country": "taiwan"
+  },
+  "TSA": {
+   "name": "Songshan",
+   "city": "Taipei",
+   "country": "taiwan"
+  },
+  "RMQ": {
+   "name": "Taichung",
+   "city": "Taichung",
+   "country": "taiwan"
+  },
+  "KHH": {
+   "name": "Kaohsiung",
+   "city": "Kaohsiung",
+   "country": "taiwan"
+  },
+  "BKK": {
+   "name": "Suvarnabhumi",
+   "city": "Bangkok",
+   "country": "thailand"
+  },
+  "DMK": {
+   "name": "Don Mueang",
+   "city": "Bangkok",
+   "country": "thailand"
+  },
+  "CNX": {
+   "name": "Chiang Mai",
+   "city": "Chiang Mai",
+   "country": "thailand"
+  },
+  "HKT": {
+   "name": "Phuket",
+   "city": "Phuket",
+   "country": "thailand"
+  },
+  "KUL": {
+   "name": "KLIA",
+   "city": "Kuala Lumpur",
+   "country": "malaysia"
+  },
+  "SZB": {
+   "name": "Subang",
+   "city": "Kuala Lumpur",
+   "country": "malaysia"
+  },
+  "CGK": {
+   "name": "Jakarta",
+   "city": "Jakarta",
+   "country": "indonesia"
+  },
+  "DPS": {
+   "name": "Denpasar",
+   "city": "Bali",
+   "country": "indonesia"
+  },
+  "MNL": {
+   "name": "Manila",
+   "city": "Manila",
+   "country": "philippines"
+  },
+  "CEB": {
+   "name": "Cebu",
+   "city": "Cebu",
+   "country": "philippines"
+  },
+  "SYD": {
+   "name": "Sydney",
+   "city": "Sydney",
+   "country": "australia"
+  },
+  "MEL": {
+   "name": "Melbourne",
+   "city": "Melbourne",
+   "country": "australia"
+  },
+  "OOL": {
+   "name": "Gold Coast",
+   "city": "Gold Coast",
+   "country": "australia"
+  },
+  "PER": {
+   "name": "Perth",
+   "city": "Perth",
+   "country": "australia"
+  },
+  "AKL": {
+   "name": "Auckland",
+   "city": "Auckland",
+   "country": "new-zealand"
+  },
+  "CHC": {
+   "name": "Christchurch",
+   "city": "Christchurch",
+   "country": "new-zealand"
+  },
+  "SFO": {
+   "name": "San Francisco",
+   "city": "San Francisco",
+   "country": "usa"
+  },
+  "LAX": {
+   "name": "Los Angeles",
+   "city": "Los Angeles",
+   "country": "usa"
+  },
+  "JFK": {
+   "name": "New York JFK",
+   "city": "New York",
+   "country": "usa"
+  },
+  "EWR": {
+   "name": "New York Newark",
+   "city": "New York",
+   "country": "usa"
+  },
+  "SEA": {
+   "name": "Seattle",
+   "city": "Seattle",
+   "country": "usa"
+  },
+  "YVR": {
+   "name": "Vancouver",
+   "city": "Vancouver",
+   "country": "canada"
+  },
+  "YYZ": {
+   "name": "Toronto",
+   "city": "Toronto",
+   "country": "canada"
+  },
+  "CDG": {
+   "name": "Paris CDG",
+   "city": "Paris",
+   "country": "france"
+  },
+  "FRA": {
+   "name": "Frankfurt",
+   "city": "Frankfurt",
+   "country": "germany"
+  },
+  "MUC": {
+   "name": "Munich",
+   "city": "Munich",
+   "country": "germany"
+  },
+  "LHR": {
+   "name": "London Heathrow",
+   "city": "London",
+   "country": "uk"
+  },
+  "MXP": {
+   "name": "Milan Malpensa",
+   "city": "Milan",
+   "country": "italy"
+  },
+  "FCO": {
+   "name": "Rome Fiumicino",
+   "city": "Rome",
+   "country": "italy"
+  },
+  "ZRH": {
+   "name": "Zurich",
+   "city": "Zurich",
+   "country": "switzerland"
+  },
+  "DXB": {
+   "name": "Dubai",
+   "city": "Dubai",
+   "country": "uae"
+  },
+  "AUH": {
+   "name": "Abu Dhabi",
+   "city": "Abu Dhabi",
+   "country": "uae"
+  },
+  "DOH": {
+   "name": "Doha",
+   "city": "Doha",
+   "country": "qatar"
+  },
+  "IST": {
+   "name": "Istanbul",
+   "city": "Istanbul",
+   "country": "turkey"
+  },
+  "RUH": {
+   "name": "Riyadh",
+   "city": "Riyadh",
+   "country": "saudi-arabia"
+  }
+ },
+ "labels": {
+  "service": {
+   "airport": {
+    "en": "Airport Transfer",
+    "ko": "공항 픽업/샌딩",
+    "vi": "Đưa đón sân bay",
+    "ja": "空港送迎",
+    "zh": "机场接送",
+    "yue": "機場接送",
+    "th": "รับส่งสนามบิน",
+    "id": "Antar-Jemput Bandara",
+    "ms": "Pemindahan Lapangan Terbang",
+    "pt": "Transfer do Aeroporto",
+    "es": "Traslado al Aeropuerto",
+    "fr": "Transfert Aéroport",
+    "de": "Flughafentransfer",
+    "ar": "التوصيل من المطار"
+   },
+   "tour": {
+    "en": "Private Driver Tour",
+    "ko": "프라이빗 드라이버 투어",
+    "vi": "Tour tài xế riêng",
+    "ja": "専属ドライバーツアー",
+    "zh": "私人司机包车",
+    "yue": "私人司機包車",
+    "th": "ทัวร์พร้อมคนขับส่วนตัว",
+    "id": "Tur Sopir Pribadi",
+    "ms": "Lawatan Pemandu Peribadi",
+    "pt": "Tour com Motorista Privado",
+    "es": "Tour con Chófer Privado",
+    "fr": "Circuit avec Chauffeur Privé",
+    "de": "Privatfahrer-Tour",
+    "ar": "جولة مع سائق خاص"
+   },
+   "cab": {
+    "en": "Book My Cab",
+    "ko": "택시 예약",
+    "vi": "Đặt taxi",
+    "ja": "タクシー予約",
+    "zh": "预约出租车",
+    "yue": "預約的士",
+    "th": "จองแท็กซี่",
+    "id": "Pesan Taksi",
+    "ms": "Tempah Teksi",
+    "pt": "Reservar Táxi",
+    "es": "Reservar Taxi",
+    "fr": "Réserver un Taxi",
+    "de": "Taxi buchen",
+    "ar": "احجز تاكسي"
+   }
+  },
+  "vehicle": {
+   "sedan": {
+    "en": "Sedan or SUV",
+    "ko": "세단 또는 SUV",
+    "vi": "Sedan hoặc SUV",
+    "ja": "セダンまたはSUV",
+    "zh": "轿车或SUV",
+    "yue": "房車或SUV",
+    "th": "เก๋งหรือ SUV",
+    "id": "Sedan atau SUV",
+    "ms": "Sedan atau SUV",
+    "pt": "Sedã ou SUV",
+    "es": "Sedán o SUV",
+    "fr": "Berline ou SUV",
+    "de": "Limousine oder SUV",
+    "ar": "سيدان أو دفع رباعي"
+   },
+   "minivan": {
+    "en": "Minivan – 5",
+    "ko": "미니밴 – 5인승",
+    "vi": "Minivan – 5 chỗ",
+    "ja": "ミニバン – 5名",
+    "zh": "商务车 – 5人",
+    "yue": "七人車 – 5人",
+    "th": "มินิแวน – 5 ที่นั่ง",
+    "id": "Minivan – 5",
+    "ms": "Minivan – 5",
+    "pt": "Minivan – 5",
+    "es": "Minivan – 5",
+    "fr": "Monospace – 5",
+    "de": "Minivan – 5",
+    "ar": "ميني فان – 5 ركاب"
+   },
+   "minibus10": {
+    "en": "Minibus – 10",
+    "ko": "미니버스 – 10인승",
+    "vi": "Minibus – 10 chỗ",
+    "ja": "ミニバス – 10名",
+    "zh": "中巴 – 10人",
+    "yue": "中巴 – 10人",
+    "th": "มินิบัส – 10 ที่นั่ง",
+    "id": "Minibus – 10",
+    "ms": "Minibus – 10",
+    "pt": "Micro-ônibus – 10",
+    "es": "Microbús – 10",
+    "fr": "Minibus – 10",
+    "de": "Kleinbus – 10",
+    "ar": "ميكروباص – 10 ركاب"
+   },
+   "minibus16": {
+    "en": "Minibus – 16",
+    "ko": "미니버스 – 16인승",
+    "vi": "Minibus – 16 chỗ",
+    "ja": "ミニバス – 16名",
+    "zh": "中巴 – 16人",
+    "yue": "中巴 – 16人",
+    "th": "มินิบัส – 16 ที่นั่ง",
+    "id": "Minibus – 16",
+    "ms": "Minibus – 16",
+    "pt": "Micro-ônibus – 16",
+    "es": "Microbús – 16",
+    "fr": "Minibus – 16",
+    "de": "Kleinbus – 16",
+    "ar": "ميكروباص – 16 راكبًا"
+   }
+  }
+ },
+ "emailDefaults": {
+  "pending": {
+   "en": {
+    "subject": "Payment received – booking {{booking_no}} (confirmation pending)",
+    "body": "Hi {{name}},\n\nThank you for booking with Sample Tours. We have received your payment of {{amount}}.\n\nBooking number: {{booking_no}}\nService: {{service}}\nDate & time: {{date}} {{time}}\nFrom: {{from}}\nTo: {{to}}\nVehicle: {{vehicle}} · {{pax}} passengers · {{bags}} bags\n{{extras}}\nPay to the driver on the day: {{onsite}}\n\nYour booking is now CONFIRMATION PENDING. We are assigning your driver and will email you the final confirmation shortly.\n\nQuestions? Reply to this email or chat with us: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "ko": {
+    "subject": "결제 완료 – 예약 {{booking_no}} (확정 대기)",
+    "body": "{{name}}님, 안녕하세요.\n\n샘플 투어를 이용해 주셔서 감사합니다. {{amount}} 결제가 완료되었습니다.\n\n예약번호: {{booking_no}}\n서비스: {{service}}\n날짜 및 시간: {{date}} {{time}}\n출발지: {{from}}\n도착지: {{to}}\n차량: {{vehicle}} · 승객 {{pax}}명 · 수하물 {{bags}}개\n{{extras}}\n당일 기사님께 지불: {{onsite}}\n\n현재 예약은 \"확정 대기\" 상태입니다. 기사님 배정 후 최종 확정 이메일을 곧 보내드리겠습니다.\n\n문의사항은 이 이메일에 회신하시거나 채팅으로 연락 주세요: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "vi": {
+    "subject": "Đã nhận thanh toán – đặt chỗ {{booking_no}} (chờ xác nhận)",
+    "body": "Xin chào {{name}},\n\nCảm ơn bạn đã đặt dịch vụ của Sample Tours. Chúng tôi đã nhận được khoản thanh toán {{amount}}.\n\nMã đặt chỗ: {{booking_no}}\nDịch vụ: {{service}}\nNgày & giờ: {{date}} {{time}}\nĐiểm đón: {{from}}\nĐiểm đến: {{to}}\nXe: {{vehicle}} · {{pax}} hành khách · {{bags}} hành lý\n{{extras}}\nTrả cho tài xế vào ngày đi: {{onsite}}\n\nĐặt chỗ của bạn đang CHỜ XÁC NHẬN. Chúng tôi đang sắp xếp tài xế và sẽ sớm gửi email xác nhận cuối cùng.\n\nCó thắc mắc? Hãy trả lời email này hoặc nhắn tin cho chúng tôi: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "ja": {
+    "subject": "お支払い完了 – 予約 {{booking_no}}（確定待ち）",
+    "body": "{{name}} 様\n\nSample Toursをご利用いただきありがとうございます。{{amount}} のお支払いを受け付けました。\n\n予約番号：{{booking_no}}\nサービス：{{service}}\n日時：{{date}} {{time}}\n出発地：{{from}}\n目的地：{{to}}\n車両：{{vehicle}} ・ {{pax}}名 ・ 荷物{{bags}}個\n{{extras}}\n当日ドライバーへのお支払い：{{onsite}}\n\n現在、ご予約は「確定待ち」です。ドライバーを手配のうえ、確定のメールをお送りします。\n\nご質問はこのメールへの返信、またはチャットでどうぞ：{{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "zh": {
+    "subject": "付款成功——预订 {{booking_no}}（待确认）",
+    "body": "{{name}}，您好：\n\n感谢您预订 Sample Tours。我们已收到您支付的 {{amount}}。\n\n预订编号：{{booking_no}}\n服务：{{service}}\n日期和时间：{{date}} {{time}}\n出发地：{{from}}\n目的地：{{to}}\n车辆：{{vehicle}} · {{pax}} 位乘客 · {{bags}} 件行李\n{{extras}}\n当天支付给司机：{{onsite}}\n\n您的预订目前为“待确认”状态。我们正在为您安排司机，稍后将发送最终确认邮件。\n\n如有疑问，请回复此邮件或通过聊天联系我们：{{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "yue": {
+    "subject": "付款成功——預訂 {{booking_no}}（等待確認）",
+    "body": "{{name}}，你好：\n\n多謝你預訂 Sample Tours。我哋已經收到你支付嘅 {{amount}}。\n\n預訂編號：{{booking_no}}\n服務：{{service}}\n日期同時間：{{date}} {{time}}\n出發地：{{from}}\n目的地：{{to}}\n車輛：{{vehicle}} · {{pax}} 位乘客 · {{bags}} 件行李\n{{extras}}\n當日俾司機：{{onsite}}\n\n你嘅預訂而家係「等待確認」。我哋安排緊司機，稍後會寄最終確認電郵俾你。\n\n有問題？可以回覆呢封電郵或者同我哋傾偈：{{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "th": {
+    "subject": "ได้รับการชำระเงินแล้ว – การจอง {{booking_no}} (รอการยืนยัน)",
+    "body": "สวัสดีคุณ {{name}}\n\nขอบคุณที่จองกับ Sample Tours เราได้รับการชำระเงิน {{amount}} เรียบร้อยแล้ว\n\nหมายเลขการจอง: {{booking_no}}\nบริการ: {{service}}\nวันและเวลา: {{date}} {{time}}\nจุดรับ: {{from}}\nจุดหมาย: {{to}}\nรถ: {{vehicle}} · ผู้โดยสาร {{pax}} คน · กระเป๋า {{bags}} ใบ\n{{extras}}\nชำระให้คนขับในวันเดินทาง: {{onsite}}\n\nขณะนี้การจองของคุณอยู่ในสถานะ \"รอการยืนยัน\" เรากำลังจัดคนขับและจะส่งอีเมลยืนยันให้เร็ว ๆ นี้\n\nมีคำถาม? ตอบกลับอีเมลนี้หรือแชทกับเรา: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "id": {
+    "subject": "Pembayaran diterima – pemesanan {{booking_no}} (menunggu konfirmasi)",
+    "body": "Halo {{name}},\n\nTerima kasih telah memesan di Sample Tours. Kami telah menerima pembayaran Anda sebesar {{amount}}.\n\nNomor pemesanan: {{booking_no}}\nLayanan: {{service}}\nTanggal & waktu: {{date}} {{time}}\nDari: {{from}}\nKe: {{to}}\nKendaraan: {{vehicle}} · {{pax}} penumpang · {{bags}} bagasi\n{{extras}}\nDibayar ke sopir pada hari H: {{onsite}}\n\nPemesanan Anda saat ini MENUNGGU KONFIRMASI. Kami sedang menugaskan sopir dan akan segera mengirim email konfirmasi akhir.\n\nAda pertanyaan? Balas email ini atau chat dengan kami: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "ms": {
+    "subject": "Bayaran diterima – tempahan {{booking_no}} (menunggu pengesahan)",
+    "body": "Hai {{name}},\n\nTerima kasih kerana menempah dengan Sample Tours. Kami telah menerima bayaran anda sebanyak {{amount}}.\n\nNombor tempahan: {{booking_no}}\nPerkhidmatan: {{service}}\nTarikh & masa: {{date}} {{time}}\nDari: {{from}}\nKe: {{to}}\nKenderaan: {{vehicle}} · {{pax}} penumpang · {{bags}} beg\n{{extras}}\nBayar kepada pemandu pada hari tersebut: {{onsite}}\n\nTempahan anda kini MENUNGGU PENGESAHAN. Kami sedang menetapkan pemandu dan akan menghantar e-mel pengesahan akhir tidak lama lagi.\n\nAda soalan? Balas e-mel ini atau sembang dengan kami: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "pt": {
+    "subject": "Pagamento recebido – reserva {{booking_no}} (aguardando confirmação)",
+    "body": "Olá, {{name}},\n\nObrigado por reservar com a Sample Tours. Recebemos o seu pagamento de {{amount}}.\n\nNúmero da reserva: {{booking_no}}\nServiço: {{service}}\nData e hora: {{date}} {{time}}\nDe: {{from}}\nPara: {{to}}\nVeículo: {{vehicle}} · {{pax}} passageiros · {{bags}} malas\n{{extras}}\nPagar ao motorista no dia: {{onsite}}\n\nSua reserva está AGUARDANDO CONFIRMAÇÃO. Estamos designando seu motorista e enviaremos a confirmação final em breve.\n\nDúvidas? Responda a este e-mail ou fale conosco: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "es": {
+    "subject": "Pago recibido – reserva {{booking_no}} (pendiente de confirmación)",
+    "body": "Hola, {{name}}:\n\nGracias por reservar con Sample Tours. Hemos recibido tu pago de {{amount}}.\n\nNúmero de reserva: {{booking_no}}\nServicio: {{service}}\nFecha y hora: {{date}} {{time}}\nDesde: {{from}}\nHasta: {{to}}\nVehículo: {{vehicle}} · {{pax}} pasajeros · {{bags}} maletas\n{{extras}}\nA pagar al conductor el día del servicio: {{onsite}}\n\nTu reserva está PENDIENTE DE CONFIRMACIÓN. Estamos asignando a tu conductor y pronto te enviaremos la confirmación final.\n\n¿Preguntas? Responde a este correo o chatea con nosotros: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "fr": {
+    "subject": "Paiement reçu – réservation {{booking_no}} (en attente de confirmation)",
+    "body": "Bonjour {{name}},\n\nMerci d’avoir réservé avec Sample Tours. Nous avons bien reçu votre paiement de {{amount}}.\n\nNuméro de réservation : {{booking_no}}\nService : {{service}}\nDate et heure : {{date}} {{time}}\nDépart : {{from}}\nArrivée : {{to}}\nVéhicule : {{vehicle}} · {{pax}} passagers · {{bags}} bagages\n{{extras}}\nÀ régler au chauffeur le jour J : {{onsite}}\n\nVotre réservation est EN ATTENTE DE CONFIRMATION. Nous attribuons votre chauffeur et vous enverrons la confirmation finale très bientôt.\n\nDes questions ? Répondez à cet e-mail ou discutez avec nous : {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "de": {
+    "subject": "Zahlung erhalten – Buchung {{booking_no}} (Bestätigung ausstehend)",
+    "body": "Hallo {{name}},\n\nVielen Dank für Ihre Buchung bei Sample Tours. Wir haben Ihre Zahlung über {{amount}} erhalten.\n\nBuchungsnummer: {{booking_no}}\nLeistung: {{service}}\nDatum & Uhrzeit: {{date}} {{time}}\nVon: {{from}}\nNach: {{to}}\nFahrzeug: {{vehicle}} · {{pax}} Personen · {{bags}} Gepäckstücke\n{{extras}}\nAm Tag an den Fahrer zu zahlen: {{onsite}}\n\nIhre Buchung ist jetzt BESTÄTIGUNG AUSSTEHEND. Wir teilen Ihnen einen Fahrer zu und senden Ihnen in Kürze die endgültige Bestätigung.\n\nFragen? Antworten Sie auf diese E-Mail oder chatten Sie mit uns: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "ar": {
+    "subject": "تم استلام الدفع – الحجز {{booking_no}} (بانتظار التأكيد)",
+    "body": "مرحبًا {{name}}،\n\nشكرًا لحجزك مع Sample Tours. لقد استلمنا دفعتك بقيمة {{amount}}.\n\nرقم الحجز: {{booking_no}}\nالخدمة: {{service}}\nالتاريخ والوقت: {{date}} {{time}}\nمن: {{from}}\nإلى: {{to}}\nالمركبة: {{vehicle}} · {{pax}} ركاب · {{bags}} حقائب\n{{extras}}\nيُدفع للسائق يوم الخدمة: {{onsite}}\n\nحجزك الآن بانتظار التأكيد. نقوم بتعيين السائق وسنرسل لك التأكيد النهائي قريبًا.\n\nلديك أسئلة؟ رد على هذا البريد أو تحدث معنا: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   }
+  },
+  "confirmation": {
+   "en": {
+    "subject": "Booking confirmed – {{booking_no}}",
+    "body": "Hi {{name}},\n\nGreat news – your booking is CONFIRMED.\n\nBooking number: {{booking_no}}\nService: {{service}}\nDate & time: {{date}} {{time}}\nFrom: {{from}}\nTo: {{to}}\nVehicle: {{vehicle}} · {{pax}} passengers · {{bags}} bags\n{{extras}}\nPaid online: {{amount}}\nPay to the driver on the day: {{onsite}}\nSample Points earned: {{points}}\n\nYour driver will contact you before pick-up. Please keep your messenger app on.\n\nQuestions? Reply to this email or chat with us: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "ko": {
+    "subject": "예약 확정 – {{booking_no}}",
+    "body": "{{name}}님, 안녕하세요.\n\n좋은 소식입니다 – 예약이 확정되었습니다.\n\n예약번호: {{booking_no}}\n서비스: {{service}}\n날짜 및 시간: {{date}} {{time}}\n출발지: {{from}}\n도착지: {{to}}\n차량: {{vehicle}} · 승객 {{pax}}명 · 수하물 {{bags}}개\n{{extras}}\n온라인 결제 금액: {{amount}}\n당일 기사님께 지불: {{onsite}}\n적립 샘플 포인트: {{points}}\n\n기사님이 픽업 전에 연락드립니다. 메신저 앱 알림을 켜 두세요.\n\n문의사항은 이 이메일에 회신하시거나 채팅으로 연락 주세요: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "vi": {
+    "subject": "Đặt chỗ đã xác nhận – {{booking_no}}",
+    "body": "Xin chào {{name}},\n\nTin vui – đặt chỗ của bạn đã được XÁC NHẬN.\n\nMã đặt chỗ: {{booking_no}}\nDịch vụ: {{service}}\nNgày & giờ: {{date}} {{time}}\nĐiểm đón: {{from}}\nĐiểm đến: {{to}}\nXe: {{vehicle}} · {{pax}} hành khách · {{bags}} hành lý\n{{extras}}\nĐã thanh toán trực tuyến: {{amount}}\nTrả cho tài xế vào ngày đi: {{onsite}}\nĐiểm Sample nhận được: {{points}}\n\nTài xế sẽ liên hệ với bạn trước giờ đón. Vui lòng bật ứng dụng nhắn tin.\n\nCó thắc mắc? Hãy trả lời email này hoặc nhắn tin cho chúng tôi: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "ja": {
+    "subject": "ご予約確定 – {{booking_no}}",
+    "body": "{{name}} 様\n\nご予約が確定しました。\n\n予約番号：{{booking_no}}\nサービス：{{service}}\n日時：{{date}} {{time}}\n出発地：{{from}}\n目的地：{{to}}\n車両：{{vehicle}} ・ {{pax}}名 ・ 荷物{{bags}}個\n{{extras}}\nオンライン決済額：{{amount}}\n当日ドライバーへのお支払い：{{onsite}}\n獲得Sampleポイント：{{points}}\n\nお迎えの前にドライバーからご連絡します。メッセンジャーアプリの通知をオンにしてください。\n\nご質問はこのメールへの返信、またはチャットでどうぞ：{{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "zh": {
+    "subject": "预订已确认——{{booking_no}}",
+    "body": "{{name}}，您好：\n\n好消息——您的预订已确认。\n\n预订编号：{{booking_no}}\n服务：{{service}}\n日期和时间：{{date}} {{time}}\n出发地：{{from}}\n目的地：{{to}}\n车辆：{{vehicle}} · {{pax}} 位乘客 · {{bags}} 件行李\n{{extras}}\n在线支付金额：{{amount}}\n当天支付给司机：{{onsite}}\n获得 Sample 积分：{{points}}\n\n司机会在接送前与您联系，请保持通讯软件畅通。\n\n如有疑问，请回复此邮件或通过聊天联系我们：{{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "yue": {
+    "subject": "預訂已確認——{{booking_no}}",
+    "body": "{{name}}，你好：\n\n好消息——你嘅預訂已經確認。\n\n預訂編號：{{booking_no}}\n服務：{{service}}\n日期同時間：{{date}} {{time}}\n出發地：{{from}}\n目的地：{{to}}\n車輛：{{vehicle}} · {{pax}} 位乘客 · {{bags}} 件行李\n{{extras}}\n網上已付：{{amount}}\n當日俾司機：{{onsite}}\n獲得 Sample 積分：{{points}}\n\n司機會喺接送前聯絡你，請保持通訊軟件開住。\n\n有問題？可以回覆呢封電郵或者同我哋傾偈：{{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "th": {
+    "subject": "ยืนยันการจองแล้ว – {{booking_no}}",
+    "body": "สวัสดีคุณ {{name}}\n\nข่าวดี – การจองของคุณได้รับการยืนยันแล้ว\n\nหมายเลขการจอง: {{booking_no}}\nบริการ: {{service}}\nวันและเวลา: {{date}} {{time}}\nจุดรับ: {{from}}\nจุดหมาย: {{to}}\nรถ: {{vehicle}} · ผู้โดยสาร {{pax}} คน · กระเป๋า {{bags}} ใบ\n{{extras}}\nชำระออนไลน์แล้ว: {{amount}}\nชำระให้คนขับในวันเดินทาง: {{onsite}}\nคะแนน Sample ที่ได้รับ: {{points}}\n\nคนขับจะติดต่อคุณก่อนเวลารับ โปรดเปิดแอปแชทไว้\n\nมีคำถาม? ตอบกลับอีเมลนี้หรือแชทกับเรา: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "id": {
+    "subject": "Pemesanan dikonfirmasi – {{booking_no}}",
+    "body": "Halo {{name}},\n\nKabar baik – pemesanan Anda telah DIKONFIRMASI.\n\nNomor pemesanan: {{booking_no}}\nLayanan: {{service}}\nTanggal & waktu: {{date}} {{time}}\nDari: {{from}}\nKe: {{to}}\nKendaraan: {{vehicle}} · {{pax}} penumpang · {{bags}} bagasi\n{{extras}}\nDibayar online: {{amount}}\nDibayar ke sopir pada hari H: {{onsite}}\nPoin Sample yang didapat: {{points}}\n\nSopir akan menghubungi Anda sebelum penjemputan. Pastikan aplikasi chat Anda aktif.\n\nAda pertanyaan? Balas email ini atau chat dengan kami: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "ms": {
+    "subject": "Tempahan disahkan – {{booking_no}}",
+    "body": "Hai {{name}},\n\nBerita baik – tempahan anda telah DISAHKAN.\n\nNombor tempahan: {{booking_no}}\nPerkhidmatan: {{service}}\nTarikh & masa: {{date}} {{time}}\nDari: {{from}}\nKe: {{to}}\nKenderaan: {{vehicle}} · {{pax}} penumpang · {{bags}} beg\n{{extras}}\nDibayar dalam talian: {{amount}}\nBayar kepada pemandu pada hari tersebut: {{onsite}}\nMata Sample diperoleh: {{points}}\n\nPemandu akan menghubungi anda sebelum pengambilan. Sila pastikan aplikasi sembang anda aktif.\n\nAda soalan? Balas e-mel ini atau sembang dengan kami: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "pt": {
+    "subject": "Reserva confirmada – {{booking_no}}",
+    "body": "Olá, {{name}},\n\nÓtima notícia – sua reserva está CONFIRMADA.\n\nNúmero da reserva: {{booking_no}}\nServiço: {{service}}\nData e hora: {{date}} {{time}}\nDe: {{from}}\nPara: {{to}}\nVeículo: {{vehicle}} · {{pax}} passageiros · {{bags}} malas\n{{extras}}\nPago online: {{amount}}\nPagar ao motorista no dia: {{onsite}}\nPontos Sample ganhos: {{points}}\n\nSeu motorista entrará em contato antes do embarque. Mantenha seu aplicativo de mensagens ativo.\n\nDúvidas? Responda a este e-mail ou fale conosco: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "es": {
+    "subject": "Reserva confirmada – {{booking_no}}",
+    "body": "Hola, {{name}}:\n\n¡Buenas noticias! Tu reserva está CONFIRMADA.\n\nNúmero de reserva: {{booking_no}}\nServicio: {{service}}\nFecha y hora: {{date}} {{time}}\nDesde: {{from}}\nHasta: {{to}}\nVehículo: {{vehicle}} · {{pax}} pasajeros · {{bags}} maletas\n{{extras}}\nPagado en línea: {{amount}}\nA pagar al conductor el día del servicio: {{onsite}}\nPuntos Sample obtenidos: {{points}}\n\nTu conductor te contactará antes de la recogida. Mantén activa tu aplicación de mensajería.\n\n¿Preguntas? Responde a este correo o chatea con nosotros: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "fr": {
+    "subject": "Réservation confirmée – {{booking_no}}",
+    "body": "Bonjour {{name}},\n\nBonne nouvelle – votre réservation est CONFIRMÉE.\n\nNuméro de réservation : {{booking_no}}\nService : {{service}}\nDate et heure : {{date}} {{time}}\nDépart : {{from}}\nArrivée : {{to}}\nVéhicule : {{vehicle}} · {{pax}} passagers · {{bags}} bagages\n{{extras}}\nPayé en ligne : {{amount}}\nÀ régler au chauffeur le jour J : {{onsite}}\nPoints Sample gagnés : {{points}}\n\nVotre chauffeur vous contactera avant la prise en charge. Gardez votre messagerie active.\n\nDes questions ? Répondez à cet e-mail ou discutez avec nous : {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "de": {
+    "subject": "Buchung bestätigt – {{booking_no}}",
+    "body": "Hallo {{name}},\n\nGute Nachricht – Ihre Buchung ist BESTÄTIGT.\n\nBuchungsnummer: {{booking_no}}\nLeistung: {{service}}\nDatum & Uhrzeit: {{date}} {{time}}\nVon: {{from}}\nNach: {{to}}\nFahrzeug: {{vehicle}} · {{pax}} Personen · {{bags}} Gepäckstücke\n{{extras}}\nOnline bezahlt: {{amount}}\nAm Tag an den Fahrer zu zahlen: {{onsite}}\nGesammelte Sample-Punkte: {{points}}\n\nIhr Fahrer meldet sich vor der Abholung. Bitte lassen Sie Ihre Messenger-App eingeschaltet.\n\nFragen? Antworten Sie auf diese E-Mail oder chatten Sie mit uns: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   },
+   "ar": {
+    "subject": "تم تأكيد الحجز – {{booking_no}}",
+    "body": "مرحبًا {{name}}،\n\nأخبار رائعة – تم تأكيد حجزك.\n\nرقم الحجز: {{booking_no}}\nالخدمة: {{service}}\nالتاريخ والوقت: {{date}} {{time}}\nمن: {{from}}\nإلى: {{to}}\nالمركبة: {{vehicle}} · {{pax}} ركاب · {{bags}} حقائب\n{{extras}}\nالمبلغ المدفوع عبر الإنترنت: {{amount}}\nيُدفع للسائق يوم الخدمة: {{onsite}}\nنقاط Sample المكتسبة: {{points}}\n\nسيتواصل معك السائق قبل موعد الاستلام. يُرجى إبقاء تطبيق المراسلة مفعّلاً.\n\nلديك أسئلة؟ رد على هذا البريد أو تحدث معنا: {{chat_url}}\n\nSample Tours – LUV the Way You Travel"
+   }
+  }
+ }
+}

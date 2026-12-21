@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sample Tours – Admin</title>
+<link rel="icon" href="assets/img/logo-admin.png">
+<style>
+  :root{
+    --navy:#14254d; --navy-2:#2c3654; --ink:#1a1d26; --ink-2:#4a5060; --muted:#5a6170;
+    --cream:#f6f2ea; --sand:#ece5d8; --line:#e3dccf; --white:#fff;
+    --green:#237a52; --green-d:#1a7a4f; --gold:#c9a46a; --bad:#c0392b;
+    --r:14px; --r-sm:10px; --shadow:0 10px 30px rgba(20,25,40,.08);
+    --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);background:var(--cream);color:var(--ink)}
+  header.admin-hdr{display:flex;align-items:center;gap:12px;padding:14px 20px;background:var(--navy);color:var(--white)}
+  header.admin-hdr img{height:32px;width:32px;border-radius:8px}
+  header.admin-hdr h1{font-size:16px;margin:0;font-weight:700}
+  header.admin-hdr .badge{margin-left:auto;font-size:11px;background:var(--gold);color:var(--navy);padding:4px 10px;border-radius:99px;font-weight:700;letter-spacing:.02em}
+  nav.admin-nav{display:flex;gap:4px;padding:0 20px;background:var(--navy-2);overflow-x:auto}
+  nav.admin-nav button{appearance:none;border:none;background:transparent;color:#cfd6e8;padding:12px 16px;font:inherit;font-weight:600;font-size:13px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+  nav.admin-nav button.active{color:var(--white);border-bottom-color:var(--gold)}
+  main{max-width:960px;margin:0 auto;padding:20px}
+  section.tab{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+  section.tab h2{margin:0 0 4px;font-size:18px}
+  section.tab p.hint{color:var(--muted);font-size:13px;margin:0 0 16px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  input[type=text], input[type=search], select, textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--cream)}
+  textarea{resize:vertical;min-height:38px}
+  label.chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2)}
+  button.btn{appearance:none;border:1px solid var(--line);background:var(--white);color:var(--ink);padding:8px 14px;border-radius:var(--r-sm);font:inherit;font-weight:600;font-size:13px;cursor:pointer}
+  button.btn:hover{border-color:var(--navy)}
+  button.btn.primary{background:var(--navy);color:var(--white);border-color:var(--navy)}
+  button.btn.danger{background:var(--bad);color:var(--white);border-color:var(--bad)}
+  #contentCount{font-size:12px;color:var(--muted);margin:0 0 10px}
+  .ov-row{display:grid;grid-template-columns:200px 1fr 1fr 32px;gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
+  .ov-row.is-overridden{background:rgba(69,189,130,.07)}
+  .ov-key{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink-2);word-break:break-all}
+  .chip{display:inline-block;font-size:10px;background:var(--sand);color:var(--ink-2);border-radius:99px;padding:1px 6px;margin-left:4px}
+  .ov-shipped{font-size:13px;color:var(--muted);padding-top:6px}
+  .ov-value{width:100%}
+  .ov-reset{border:none;background:transparent;cursor:pointer;font-size:16px;color:var(--ink-2)}
+  .ov-reset:disabled{opacity:.25;cursor:default}
+  .muted{color:var(--muted)}
+  .brand-grid{display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:center;max-width:560px}
+  .brand-grid label{font-size:13px;font-weight:600;color:var(--ink-2)}
+  .brand-grid input[type=text]{width:100%}
+  #bLogoPreview{width:64px;height:64px;border-radius:12px;object-fit:cover;border:1px solid var(--line);background:var(--cream)}
+  .logo-row{display:flex;align-items:center;gap:12px}
+  #bLogoName{font-size:12px;color:var(--muted)}
+  #dirtyBanner{position:sticky;top:0;z-index:5;background:#fff4df;border-bottom:1px solid var(--gold);padding:10px 20px;display:flex;align-items:center;gap:12px}
+  #dirtyBanner[hidden]{display:none}
+  #dirtyBanner .msg{font-size:13px;font-weight:600;color:var(--navy)}
+  #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:20}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  #toast.ok{background:var(--green-d)}
+  #toast.bad{background:var(--bad)}
+  .backup-note{font-size:12px;color:var(--muted);max-width:520px}
+  .font-opt{display:flex;align-items:center;gap:14px;padding:12px;border:1px solid var(--line);border-radius:var(--r-sm);margin-bottom:8px;cursor:pointer}
+  .font-opt.on{border-color:var(--navy);background:rgba(20,37,77,.04)}
+  .font-opt-label{font-weight:600;width:90px;flex:none}
+  .font-opt-sample{font-size:18px;color:var(--ink-2)}
+  .notice-current{background:var(--cream);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px}
+  .notice-current.is-expired{opacity:.6}
+  #noticeText{width:100%;min-height:80px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--cream);resize:vertical}
+  .settings-group{border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;margin:0 0 14px}
+  .settings-group legend{font-size:13px;font-weight:700;color:var(--navy);padding:0 4px}
+  .settings-grid{display:grid;grid-template-columns:200px 1fr;gap:10px 14px;align-items:center}
+  .settings-grid label{font-size:13px;color:var(--ink-2)}
+  .settings-grid input,.settings-grid select{width:100%}
+  #gate{position:fixed;inset:0;z-index:30;background:var(--cream);display:grid;place-items:center;padding:20px}
+  #gate[hidden]{display:none}
+  .gate-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:26px;width:min(380px,100%);text-align:center}
+  .gate-card img{width:64px;height:64px;border-radius:50%;margin-bottom:6px}
+  .gate-card form{display:grid;gap:10px;margin-top:12px}
+  .gate-card .gbtn{width:100%;margin-top:6px}
+  input[type=email],input[type=password],input[type=url],input[type=search],input[type=text],input:not([type]),select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:#fff}
+  .img-group summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}
+  .img-row{display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+  .img-row.changed{background:rgba(69,189,130,.07)}
+  .img-thumb{width:96px;height:64px;border-radius:8px;overflow:hidden;background:var(--sand);display:grid;place-items:center}
+  .img-thumb img,.img-thumb video{width:100%;height:100%;object-fit:cover}
+  .img-none{font-size:11px;color:var(--muted)}
+  .img-meta{display:grid;gap:6px;min-width:0}
+  .img-meta b{font-size:13px}
+  .img-meta input{width:100%;font-size:12px}
+  .img-actions{display:flex;gap:6px}
+  .img-actions label.btn{appearance:none;border:1px solid var(--line);background:var(--white);padding:8px 14px;border-radius:var(--r-sm);font-weight:600;font-size:13px;cursor:pointer}
+  .soc-row{display:grid;grid-template-columns:150px 1fr 150px 36px 36px;gap:8px;margin-bottom:8px}
+  .hour-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .hour-chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:600;cursor:pointer;background:#fff}
+  .hour-chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .hour-chip input{display:none}
+  .pay-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+  .pay-row:first-child{border-top:0}
+  .pay-row span{display:grid}
+  .pay-row small{color:var(--muted);font-size:12px}
+  .bk-table{overflow-x:auto}
+  .bk-table table{width:100%;border-collapse:collapse;font-size:13px}
+  .bk-table th,.bk-table td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .bk-act{display:flex;flex-direction:column;gap:6px}
+  .st{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;background:#fff4de;color:#b26b00}
+  .st-confirmed{background:#e3f7ec;color:var(--green-d)}
+  .st-cancelled,.st-payment_failed{background:#fdecea;color:var(--bad)}
+  .st-awaiting_payment{background:var(--sand);color:var(--ink-2)}
+  button.btn:disabled{opacity:.45;cursor:default}
+  @media (max-width:640px){.img-row{grid-template-columns:72px 1fr}.img-actions{grid-column:1/-1}.soc-row{grid-template-columns:1fr 1fr}.ov-row{grid-template-columns:1fr}.settings-grid{grid-template-columns:1fr}}
+  .admin-logo{width:40px;height:40px;border-radius:50%;background:#d62828;display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+  header.admin-hdr .admin-logo img{width:32px;height:32px;border-radius:50%}
+  .ver{font-size:11px;font-weight:700;color:#fff;background:#d62828;border-radius:99px;padding:3px 9px;letter-spacing:.03em}
+  header.admin-hdr{flex-wrap:wrap}
+  header.admin-hdr .hdr-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;padding:7px 12px;border-radius:var(--r-sm);font-size:12.5px;font-weight:600;cursor:pointer}
+  header.admin-hdr .hdr-btn:hover{background:rgba(255,255,255,.2)}
+  #homeBtn{background:#d62828;border-color:#d62828}
+  #preview{position:fixed;right:0;top:0;bottom:0;width:440px;background:#fff;border-left:1px solid var(--line);z-index:6;display:flex;flex-direction:column}
+  #preview[hidden]{display:none}
+  body.with-preview header.admin-hdr,body.with-preview nav.admin-nav,body.with-preview main,body.with-preview #dirtyBanner{margin-right:440px}
+  .pv-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}
+  .pv-bar b{margin-right:auto}
+  .pv-bar .btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .pv-stage{flex:1;overflow:hidden;background:var(--sand);position:relative}
+  #preview iframe{border:0;background:#fff;position:absolute;left:0;top:0}
+  #preview[data-device=mobile] iframe{width:390px;height:calc(100% - 20px);left:24px;top:10px;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+  #preview[data-device=desktop] iframe{width:1280px;height:calc((100%) / .3375);transform:scale(.3375);transform-origin:0 0}
+  .pv-note{margin:0;padding:8px 12px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line)}
+  @media (max-width:1099px){#preview{width:100%;left:0}body.with-preview header.admin-hdr,body.with-preview nav.admin-nav,body.with-preview main,body.with-preview #dirtyBanner{margin-right:0}}
+  .price-table{width:100%;border-collapse:collapse;font-size:13px}
+  .price-table th,.price-table td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .price-table th{font-size:12px;color:var(--muted);font-weight:700}
+  .price-cell{display:flex;align-items:center;gap:6px}
+  .price-cell span{font-size:12px;color:var(--muted);min-width:34px}
+  .price-cell input{width:110px}
+  .secret-row{display:flex;gap:6px}
+  .secret-row input{flex:1;min-width:0}
+  .conn-box{border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;font-size:13px;background:var(--cream)}
+  .conn-box.ok{background:#e8f6ee;border-color:#bfe3cf;color:#1a6b45}
+  .conn-box.warn{background:#fff4df;border-color:var(--gold);color:#7a5c28}
+  .conn-box.bad{background:#fdecea;border-color:#f3c4bd;color:var(--bad)}
+  #preview{width:620px}
+  body.with-preview header.admin-hdr,body.with-preview nav.admin-nav,body.with-preview main,body.with-preview #dirtyBanner{margin-right:620px}
+  .pv-bar{flex-wrap:wrap}
+  .pv-bar select{font-size:12px;padding:5px 8px}
+  .pv-stage{display:flex;align-items:flex-start;justify-content:flex-start;padding:10px;overflow:auto}
+  #pvBox{overflow:hidden;flex:none;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.14);background:#fff}
+  #preview iframe{border:0;background:#fff;position:static;transform-origin:0 0;display:block}
+  @media (max-width:1280px){#preview{width:100%;left:0}body.with-preview header.admin-hdr,body.with-preview nav.admin-nav,body.with-preview main,body.with-preview #dirtyBanner{margin-right:0}}
+  .xs-table input[type=text],.xs-table input:not([type]){width:100%}
+  .sc-card{border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;margin-bottom:10px;display:grid;gap:8px}
+  .sc-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+  .sc-row > label:first-child{width:90px;color:var(--ink-2);font-weight:600}
+  .sc-row input[data-k=name]{flex:1;min-width:180px}
+  .veh-card{display:grid;grid-template-columns:150px 1fr auto;gap:14px;padding:12px;border:1px solid var(--line);border-radius:var(--r-sm);margin-bottom:10px}
+  .veh-photo{display:grid;gap:6px;align-content:start}
+  .veh-photo img{width:150px;height:100px;object-fit:cover;border-radius:8px;background:var(--sand)}
+  .veh-photo label.btn{text-align:center;border:1px solid var(--line);background:#fff;padding:6px;border-radius:var(--r-sm);font-weight:600;font-size:13px;cursor:pointer}
+  .veh-act{display:flex;flex-direction:column;gap:6px}
+  .tab-save{margin-top:16px}
+  .perm-table td:not(:first-child),.perm-table th:not(:first-child){text-align:center;width:90px}
+  .gate-card .gtoggle{background:none;border:0;color:var(--green);font-weight:600;cursor:pointer;margin-top:8px}
+  @media (max-width:640px){.veh-card{grid-template-columns:1fr}}
+  .bell-wrap{position:relative}
+  #bellBtn{position:relative;font-size:15px;line-height:1}
+  #bellBadge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:#d62828;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+  #bellBadge[hidden]{display:none}
+  #notifPanel{position:absolute;right:0;top:calc(100% + 8px);width:min(380px,92vw);max-height:70vh;overflow:auto;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);z-index:40}
+  #notifPanel[hidden]{display:none}
+  .nf-head{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
+  .nf-item{display:grid;grid-template-columns:10px 1fr;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}
+  .nf-item[data-booking="1"]{cursor:pointer}
+  .nf-item.unread{background:#fff8ec}
+  .nf-item small{display:block;color:var(--muted);font-size:11.5px}
+  .nf-item p{margin:4px 0 0;color:var(--ink-2);white-space:pre-wrap}
+  .nf-ic{width:10px;height:10px;border-radius:50%;margin-top:4px;background:var(--gold)}
+  .nf-booking{background:var(--green-d)} .nf-message{background:#2f6fe4} .nf-chat{background:#25d366} .nf-newsletter{background:var(--gold)}
+  .settings-grid label.chk{justify-content:flex-start}
+  .settings-grid input[type=checkbox],.settings-grid input[type=radio]{width:auto}
+  header.admin-hdr{row-gap:8px}
+  .nav-groups{display:flex;flex-wrap:wrap;gap:4px;padding:8px 20px 0}
+  nav.admin-nav .nav-groups button{appearance:none;border:1px solid transparent;background:transparent;color:#cfd6e8;padding:8px 14px;font:inherit;font-weight:700;font-size:12.5px;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap}
+  nav.admin-nav .nav-groups button:hover{color:#fff}
+  nav.admin-nav .nav-groups button.active{background:var(--cream);color:var(--navy)}
+  nav.admin-nav{flex-direction:column;gap:0;padding:0;background:var(--navy-2)}
+  .nav-sub{display:flex;gap:4px;padding:0 20px;background:var(--cream);border-bottom:1px solid var(--line);overflow-x:auto}
+  nav.admin-nav .nav-sub button{color:var(--ink-2);padding:11px 14px}
+  nav.admin-nav .nav-sub button.active{color:var(--navy);border-bottom-color:var(--gold)}
+  .nav-sub button.off{display:none}
+  .pv-screens{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;background:#f4f6fb}
+  .pv-scr{appearance:none;display:inline-flex;align-items:center;gap:6px;max-width:220px;border:1px solid #c9d2e6;background:#fff;color:var(--navy);border-radius:99px;padding:3px 10px 3px 3px;font:inherit;font-size:12px;cursor:pointer}
+  .pv-scr b{flex:none;min-width:20px;height:20px;border-radius:10px;background:#dfe5f2;color:var(--navy);display:grid;place-items:center;font-size:11px}
+  .pv-scr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pv-scr i{font-style:normal;flex:none;min-width:16px;height:16px;border-radius:8px;background:#d62828;color:#fff;display:grid;place-items:center;font-size:10px;font-weight:700}
+  .pv-scr.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .pv-scr.on b{background:#fff}
+  .nt-tr{font-size:12px;color:#1a6b45;background:#e8f6ee;border:1px solid #bfe3cf;border-radius:8px;padding:6px 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .nt-tr.warn{color:#7a5c28;background:#fff4df;border-color:var(--gold)}
+  .nt-tr .btn{padding:4px 10px;font-size:12px}
+  .pv-marks{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;background:#fff8f7}
+  .pv-marks[hidden]{display:none}
+  .pv-chip{appearance:none;display:inline-flex;align-items:center;gap:6px;max-width:190px;border:1px solid #f1c2bd;background:#fff;border-radius:99px;padding:3px 10px 3px 3px;font:inherit;font-size:12px;cursor:pointer}
+  .pv-chip b{flex:none;min-width:20px;height:20px;border-radius:10px;background:#d62828;color:#fff;display:grid;place-items:center;font-size:11px}
+  .pv-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pv-chip.miss{border-style:dashed;color:var(--muted)}
+  .pv-chip.miss b{background:#b9a9a7}
+  [data-pv-n]{position:relative}
+  .ov-row[data-pv-n],label[data-pv-n]{padding-left:22px}
+  [data-pv-n]::after{content:attr(data-pv-n);position:absolute;left:-10px;top:4px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:#d62828;color:#fff;font:700 11px/20px var(--sans);text-align:center;z-index:2}
+  .nt-card{border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;margin-bottom:10px;display:grid;gap:8px}
+  .nt-card.expired{opacity:.55}
+  .nt-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .nt-top b{color:var(--navy);font-size:13px}
+  .nt-top .sp{margin-left:auto;display:flex;gap:6px}
+  .nt-card input[data-f=title]{width:100%;font-weight:600}
+  .nt-card textarea{width:100%;min-height:110px}
+  .nt-new{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#e0312b;color:#fff;font-size:10px;font-weight:700}
+  .al-in{width:100%;min-width:140px}
+</style>
+</head>
+<body>
+
+<header class="admin-hdr">
+  <span class="admin-logo"><img src="assets/img/logo.png" alt=""></span>
+  <h1>Sample Tours — Admin</h1>
+  <span class="ver" id="verTag"></span>
+  <span class="badge" id="modeBadge">…</span>
+  <div class="bell-wrap"><button class="btn hdr-btn" id="bellBtn" type="button" aria-label="Notifications">🔔<span id="bellBadge" hidden>0</span></button>
+    <div id="notifPanel" hidden><div class="nf-head"><b>Customer activity</b><button class="btn" id="notifRead" type="button">Mark all read</button></div><div id="notifList"></div></div></div>
+  <a class="btn hdr-btn" id="homeBtn" href="./" target="_blank" rel="noopener">Home Page ↗</a>
+  <button class="btn hdr-btn" id="previewToggle" type="button">Show preview</button>
+  <button class="btn hdr-btn" id="signOutBtn" type="button">Sign out</button>
+</header>
+
+<nav class="admin-nav" aria-label="Admin sections">
+  <div class="nav-groups" id="navGroups">
+    <button type="button" data-group="ops">🗓️ Bookings &amp; Operations</button>
+    <button type="button" data-group="finance">💳 Pricing &amp; Finance</button>
+    <button type="button" data-group="site">🎨 Website &amp; Design</button>
+    <button type="button" data-group="comms">📣 Communication &amp; Notices</button>
+    <button type="button" data-group="admin">📊 Marketing &amp; Admin</button>
+  </div>
+  <div class="nav-sub" id="navSub">
+    <button id="navTab-bookings" data-tab="bookings" data-group="ops" title="Booking list and status">Bookings</button>
+    <button id="navTab-booking" data-tab="booking" data-group="ops" title="Tour lengths customers can choose">Tour hours</button>
+    <button id="navTab-vehicles" data-tab="vehicles" data-group="ops" title="Tour vehicles">Vehicles</button>
+    <button id="navTab-prices" data-tab="prices" data-group="finance" title="Price per route / vehicle, extras, surcharges">Prices</button>
+    <button id="navTab-payments" data-tab="payments" data-group="finance" title="Stripe and payment methods">Payments</button>
+    <button id="navTab-currencies" data-tab="currencies" data-group="finance" title="Currencies and exchange rates">Currencies</button>
+    <button id="navTab-content" data-tab="content" data-group="site" class="active" title="Page text and translations">Content</button>
+    <button id="navTab-images" data-tab="images" data-group="site" title="Photos and videos">Images</button>
+    <button id="navTab-brand" data-tab="brand" data-group="site" title="Logo and names">Brand</button>
+    <button id="navTab-font" data-tab="font" data-group="site" title="Typography">Font</button>
+    <button id="navTab-links" data-tab="links" data-group="site" title="Messenger and social links">Links</button>
+    <button id="navTab-notice" data-tab="notice" data-group="comms" title="Pop-up notices on the website">Notice</button>
+    <button id="navTab-emails" data-tab="emails" data-group="comms" title="Automatic e-mails and templates">Emails</button>
+    <button id="navTab-notifications" data-tab="notifications" data-group="comms" title="Admin alerts and sounds">Notifications</button>
+    <button id="navTab-contact" data-tab="contact" data-group="comms" title="Contact details">Contact</button>
+    <button id="navTab-homestats" data-tab="homestats" data-group="admin" title="Homepage numbers">Homepage stats</button>
+    <button id="navTab-affiliates" data-tab="affiliates" data-group="admin" title="Partner IDs">Affiliates</button>
+    <button id="navTab-staff" data-tab="staff" data-group="admin" title="Staff accounts and permissions">Staff</button>
+    <button id="navTab-backup" data-tab="backup" data-group="admin" title="Backup and restore">Backup</button>
+  </div>
+</nav>
+
+<div id="dirtyBanner" hidden>
+  <span class="msg"></span>
+  <button class="btn primary" id="saveAllBtn">Save all</button>
+</div>
+
+<div id="gate" hidden></div>
+
+<aside id="preview" hidden>
+  <div class="pv-bar">
+    <b>Home Page preview</b>
+    <button class="btn on" data-kind="mobile" type="button">Mobile</button>
+    <button class="btn" data-kind="tablet" type="button">Tablet</button>
+    <button class="btn" data-kind="desktop" type="button">Desktop</button>
+    <select id="pvModel" aria-label="Device"></select>
+    <button class="btn" id="previewReload" type="button" title="Reload">↻</button>
+  </div>
+  <div class="pv-screens" id="pvScreens"></div>
+  <div class="pv-marks" id="pvMarks" hidden></div>
+  <div class="pv-stage" id="pvStage"><div id="pvBox"><iframe id="previewFrame" title="Customer homepage preview"></iframe></div></div>
+  <p class="pv-note"><span id="pvSize"></span> · Screens = where this tab shows on the website · red numbers = unsaved changes · click an item on the left to see it here</p>
+</aside>
+
+<main>
+
+  <section class="tab" id="tab-content">
+    <h2>Content &amp; translations</h2>
+    <p class="hint">Edit any text in any language. With <b>Auto-translate</b> on, saving translates your edit into all 14 languages (you can still fine-tune each language afterwards). Edits are an override layer on top of <code>js/content-i18n.js</code> — clearing a field restores the original.</p>
+    <div class="toolbar">
+      <select id="langSelect" aria-label="Language"></select>
+      <input type="search" id="contentSearch" placeholder="Search key or text…" size="30">
+      <label class="chk"><input type="checkbox" id="onlyOverridden"> Only edited</label>
+      <label class="chk" title="When you save, text you edited in one language is translated into all the other languages automatically (needs the live backend)."><input type="checkbox" id="contentAutoTr" checked> Auto-translate edits to all languages</label>
+      <button class="btn" id="addKeyBtn">+ Add custom key</button>
+    </div>
+    <p id="contentCount"></p>
+    <div id="contentRows"></div>
+  </section>
+
+  <section class="tab" id="tab-bookings" hidden>
+    <h2>Bookings</h2>
+    <p class="hint">Paid bookings. <b>Confirm + email</b> marks a booking confirmed and sends the “Booking confirmed” email. Refunds are made in the Stripe dashboard.</p>
+    <div class="toolbar"><select id="bkStatus" aria-label="Status"><option value="">All statuses</option><option value="pending">Confirmation pending</option><option value="confirmed">Confirmed</option><option value="cancelled">Cancelled</option><option value="awaiting_payment">Awaiting payment</option></select>
+      <button class="btn" id="bkReload" type="button">Reload</button></div>
+    <div id="bkList"></div>
+  </section>
+
+  <section class="tab" id="tab-prices" hidden>
+    <h2>Prices</h2>
+    <p class="hint">Set a price for each combination of <b>service → place → destination/hours → vehicle</b>. Leave a box empty and the
+      wider rule applies, so you can set one country price and override only the places that differ. Every price has two parts:
+      <b>(a)</b> what the customer pays now by card in AUD, and <b>(b)</b> what they pay the driver on the day in the local currency.</p>
+    <div id="priceScope"></div>
+    <div id="priceTable" style="margin-top:14px"></div>
+    <p style="margin-top:12px"><button class="btn primary" id="priceSave" type="button">Save prices</button></p>
+    <h3 style="font-size:15px;margin:22px 0 8px">All price rules</h3>
+    <div id="priceList"></div>
+    <h3 style="font-size:15px;margin:26px 0 4px">Extras the customer can add</h3>
+    <p class="hint">e.g. child car seat, booster seat, name sign. Added to the card payment per item.</p>
+    <div id="extrasList"></div>
+    <p><button class="btn" id="extraAdd" type="button">+ Add extra</button></p>
+    <h3 style="font-size:15px;margin:26px 0 4px">Surcharges (added automatically)</h3>
+    <p class="hint">e.g. peak season +20% for chosen dates, or night pick-ups 22:00–06:00 +AUD 10. A percentage applies to both the card payment and the amount paid to the driver.</p>
+    <div id="surchargeList"></div>
+    <p><button class="btn" id="surchargeAdd" type="button">+ Add surcharge</button></p>
+    <p style="margin-top:12px"><button class="btn primary" type="button" onclick="document.getElementById('priceSave').click()">Save prices</button></p>
+  </section>
+
+  <section class="tab" id="tab-images" hidden>
+    <h2>Images</h2>
+    <p class="hint">Change any photo on the website — upload a file or paste an image link. Anything you don't change keeps its current image. Press <b>Save images</b> to publish.</p>
+    <div class="toolbar"><input type="search" id="imagesSearch" placeholder="Find an image (e.g. Tokyo, hero, sedan)…" size="36"><button class="btn primary" id="imagesSave" type="button">Save images</button></div>
+    <div id="imagesList"></div>
+  </section>
+
+  <section class="tab" id="tab-emails" hidden>
+    <h2>Emails</h2>
+    <p class="hint">After a customer pays, the email you choose below is sent to them automatically (in their language when a translation exists, otherwise English).</p>
+    <fieldset class="settings-group"><legend>Send automatically after payment</legend><div id="emailAuto"></div></fieldset>
+    <div class="toolbar"><select id="emailLang" aria-label="Language"></select>
+      <label class="chk"><input type="checkbox" id="emailAutoTr" checked> Auto-translate edits to all languages</label>
+      <button class="btn primary" id="emailSave" type="button">Save emails</button>
+      <button class="btn" id="emailTranslateAll" type="button">Translate English → all languages</button></div>
+    <p class="muted" style="font-size:12px">Placeholders: <span id="emailVars"></span></p>
+    <div id="emailEditors"></div>
+  </section>
+
+  <section class="tab" id="tab-payments" hidden>
+    <h2>Payments</h2>
+    <p class="hint" id="payMode"></p>
+    <fieldset class="settings-group"><legend>Stripe connection (company account)</legend>
+      <div id="stripeStatus" class="conn-box">Checking…</div>
+      <div class="settings-grid" id="stripeFields" style="margin-top:12px"></div>
+      <p class="muted" style="font-size:12px;margin-top:10px" id="stripeHook"></p>
+      <p style="margin-top:10px"><button class="btn" id="stripeRecheck" type="button">Check connection again</button></p>
+      <p class="backup-note">Keys are stored in the database where only the payment server can read them — they are never sent back to this page or to the customer website.</p>
+    </fieldset>
+    <fieldset class="settings-group"><legend>Payment methods customers can choose</legend><div id="payMethods"></div></fieldset>
+    <p><button class="btn primary" id="paySave" type="button">Save payment methods</button></p>
+  </section>
+
+  <section class="tab" id="tab-booking" hidden>
+    <h2>Private Driver Tour – hours</h2>
+    <p class="hint">Choose which tour lengths customers can select on the homepage.</p>
+    <div id="hoursChoices" class="hour-chips"></div>
+    <p id="hoursPreview" class="muted" style="font-size:13px"></p>
+    <p><button class="btn primary" id="hoursSave" type="button">Save tour hours</button></p>
+  </section>
+
+  <section class="tab" id="tab-brand" hidden>
+    <h2>Brand</h2>
+    <p class="hint">An empty field means "use the default" — clearing a field resets it, it doesn't blank the site.</p>
+    <div class="brand-grid">
+      <label>Logo</label>
+      <div class="logo-row">
+        <img id="bLogoPreview" alt="">
+        <div>
+          <input type="file" id="bLogoFile" accept="image/*">
+          <div id="bLogoName"></div>
+          <button class="btn" id="bLogoRemove" type="button">Remove logo</button>
+        </div>
+      </div>
+      <label for="bCompany">Company name</label>
+      <input type="text" id="bCompany" placeholder="Sample Tours">
+      <label for="bSystem">System name</label>
+      <input type="text" id="bSystem" placeholder="(shipped default)">
+      <label for="bTagline">Tagline</label>
+      <input type="text" id="bTagline" placeholder="LUV the Way You Travel">
+    </div>
+    <p style="margin-top:16px"><button class="btn danger" id="bReset" type="button">Reset brand to defaults</button></p>
+  </section>
+
+  <section class="tab" id="tab-font" hidden>
+    <h2>Font</h2>
+    <p class="hint">Applies site-wide via the existing <code>--sans</code> CSS variable — nothing else changes.</p>
+    <div id="fontOptions"></div>
+  </section>
+
+  <section class="tab" id="tab-notice" hidden>
+    <h2>Site notices</h2>
+    <p class="hint">Notices open as a pop-up box when a visitor arrives (newest first; the first one is expanded). Visitors can close it or tick
+      <b>“Don't show again today”</b>. Notices published in the last 3 days get a red <b>N</b>. Expired notices stay here, greyed out, until you delete them.</p>
+    <div class="toolbar"><label class="chk">Written in <select id="noticeLang" aria-label="Language the notices are written in"></select></label>
+      <label class="chk" title="When you save, each new or edited notice is translated into every site language."><input type="checkbox" id="noticeAutoTr" checked> Auto-translate to all languages</label></div>
+    <div id="noticeList"></div>
+    <p style="margin-top:12px"><button class="btn" id="noticeAdd" type="button">+ Add notice</button>
+      <button class="btn primary" id="noticeSave" type="button">Save &amp; publish</button></p>
+  </section>
+
+  <section class="tab" id="tab-contact" hidden>
+    <h2>Contact</h2>
+    <p class="hint">Admin/staff email, business hours, copyright line. An empty field means "use the shipped default" — clearing it resets that field.</p>
+    <div id="settingsForm-contact"></div>
+    <p style="margin-top:16px"><button class="btn danger" data-settings-reset="contact" type="button">Reset Contact to defaults</button></p>
+  </section>
+
+  <section class="tab" id="tab-links" hidden>
+    <h2>Links</h2>
+    <p class="hint">Messenger (WhatsApp/KakaoTalk/Zalo/LINE) and social media URLs shown across the site.</p>
+    <div id="settingsForm-links"></div>
+    <fieldset class="settings-group"><legend>Social media (footer icons)</legend>
+      <div id="socialList"></div>
+      <p style="margin:10px 0 0"><button class="btn" id="socialAdd" type="button">+ Add link</button> <button class="btn primary" id="socialSave" type="button">Save social links</button></p>
+    </fieldset>
+    <p style="margin-top:16px"><button class="btn danger" data-settings-reset="links" type="button">Reset Links to defaults</button></p>
+  </section>
+
+  <section class="tab" id="tab-affiliates" hidden>
+    <h2>Affiliates</h2>
+    <p class="hint">Partner/associate IDs appended to outbound Skyscanner, TripAdvisor and Klook links.</p>
+    <div id="settingsForm-affiliates"></div>
+    <p style="margin-top:16px"><button class="btn danger" data-settings-reset="affiliates" type="button">Reset Affiliates to defaults</button></p>
+  </section>
+
+  <section class="tab" id="tab-homestats" hidden>
+    <h2>Homepage stats</h2>
+    <p class="hint">The "booked yesterday" banner and the stats bar numbers (bookings, users, rating, languages) shown on the homepage.</p>
+    <div id="settingsForm-homestats"></div>
+    <p style="margin-top:16px"><button class="btn danger" data-settings-reset="homestats" type="button">Reset Homepage stats to defaults</button></p>
+  </section>
+
+  <section class="tab" id="tab-vehicles" hidden>
+    <h2>Vehicles</h2>
+    <p class="hint">Add, remove, edit and reorder vehicles and their photos. Names and descriptions typed in English are translated into all
+      languages when you save. Prices are set per route in the <b>Prices</b> tab.</p>
+    <div id="vehList"></div>
+    <p style="margin-top:12px"><button class="btn" id="vehAdd" type="button">+ Add vehicle</button> <button class="btn primary" id="vehSave" type="button">Save vehicles</button></p>
+  </section>
+
+  <section class="tab" id="tab-notifications" hidden>
+    <h2>Notifications</h2>
+    <p class="hint">The admin page rings the moment a customer needs you: a payment / new booking, a contact-form message, a partner
+      application, a tap on a messenger chat button, a newsletter sign-up. Every alert also appears under 🔔 at the top.
+      Keep this admin tab open (it can be in the background).</p>
+    <div id="soundSettings"></div>
+    <p style="margin-top:12px"><button class="btn primary" id="soundSave" type="button">Save</button></p>
+  </section>
+
+  <section class="tab" id="tab-staff" hidden>
+    <h2>Staff &amp; permissions</h2>
+    <p class="hint">Register the e-mail a staff member signs in with (e-mail + password, or that Google account) and choose a role.
+      They sign in at this admin address; until registered here they cannot open the admin.</p>
+    <div class="toolbar"><input type="email" id="staffEmail" placeholder="name@example.com" size="30">
+      <select id="staffRole"><option value="staff">staff</option><option value="manager">manager</option><option value="admin">admin</option></select>
+      <button class="btn primary" id="staffAdd" type="button">+ Add &amp; save</button></div>
+    <div id="staffList"></div>
+    <h3 style="font-size:15px;margin:24px 0 6px">What each role can see and use</h3>
+    <p class="hint">Ticked tabs work for that role exactly as for an admin. Admins always see every tab; Staff and Backup are admin-only.</p>
+    <div id="permMatrix"></div>
+    <p style="margin-top:12px"><button class="btn primary" id="permSave" type="button">Save permissions</button></p>
+  </section>
+
+  <section class="tab" id="tab-currencies" hidden>
+    <h2>Currencies</h2>
+    <p class="hint">Display exchange rates, per 1 AUD. Payment is always processed in AUD — these only affect the "≈" conversion shown to visitors.</p>
+    <fieldset class="settings-group"><legend>Exchange rate source</legend><div id="fxPanel"></div>
+      <p style="margin:10px 0 0"><button class="btn primary" id="fxSave" type="button">Save</button></p></fieldset>
+    <div id="settingsForm-currencies"></div>
+    <p style="margin-top:16px"><button class="btn danger" data-settings-reset="currencies" type="button">Reset Currencies to defaults</button></p>
+  </section>
+
+  <section class="tab" id="tab-backup" hidden>
+    <h2>Backup &amp; restore</h2>
+    <p class="hint">All admin settings are stored in the Supabase database (<code>tour_site_config</code>). Export a JSON snapshot to keep a copy; import to restore it.</p>
+    <p class="backup-note">A snapshot does <strong>not</strong> contain: auth users, storage objects, an audit trail, or deletion history — none of those exist yet in Phase 1 either, so nothing is lost by that today.</p>
+    <p>
+      <button class="btn primary" id="exportBtn" type="button">Export JSON</button>
+      <label class="btn" style="display:inline-block">Import JSON<input type="file" id="importFile" accept="application/json" style="display:none"></label>
+    </p>
+  </section>
+
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- shipped dictionaries (seed) — admin.js reads window.I18N/window.LANGS/window.SITE_DATA, never writes to them -->
+<script src="js/i18n.js"></script>
+<script src="js/content-i18n.js"></script>
+<script src="js/version.js"></script>
+<script src="js/price-rules.js"></script>
+<script src="js/data.js"></script>
+<script src="js/email-defaults.js"></script>
+<script src="js/backend-config.js"></script>
+<script src="js/backend.js"></script>
+<script src="js/config-api.js"></script>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

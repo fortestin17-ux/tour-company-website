@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f8"/><stop offset="1" stop-color="#dfe5ef"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3c66"/><stop offset="1" stop-color="#14254d"/></linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <ellipse cx="200" cy="232" rx="165" ry="12" fill="#14254d" opacity=".12"/>
+  <path d="M48 196V150c0-10 4-18 12-24l46-34c8-6 17-9 27-9h170c14 0 24 8 28 20l18 52c3 8 5 16 5 24v17c0 8-6 14-14 14H62c-8 0-14-6-14-14z" fill="url(#body)"/>
+  <path d="M112 100h58v48H76zM180 100h62v48h-62zM252 100h52c6 0 11 4 13 9l13 39h-78z" fill="#cfe0f5" opacity=".9"/>
+  <path d="M176 100v96M248 100v96" stroke="#0d1a38" stroke-width="3"/>
+  <rect x="54" y="168" width="22" height="9" rx="3" fill="#ffd25e"/>
+  <rect x="330" y="166" width="20" height="9" rx="3" fill="#ff6b5e"/>
+  <circle cx="112" cy="212" r="28" fill="#1a1d26"/><circle cx="112" cy="212" r="12" fill="#c9ced8"/>
+  <circle cx="296" cy="212" r="28" fill="#1a1d26"/><circle cx="296" cy="212" r="12" fill="#c9ced8"/>
+  <text x="200" y="272" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" fill="#4a5060">Minivan – photo coming soon</text>
+</svg>

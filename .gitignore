@@ -1,0 +1,4 @@
+supabase/.temp/
+.DS_Store
+node_modules/
+notify-sound-alerts/

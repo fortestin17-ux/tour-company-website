@@ -1,0 +1,7 @@
+# Supabase CLI settings for this project (see README → "Go live").
+project_id = "tour-site"
+
+# Stripe calls this function directly and signs each request with STRIPE_WEBHOOK_SECRET,
+# so it must not require a Supabase login token.
+[functions.stripe-webhook]
+verify_jwt = false
